@@ -2,7 +2,7 @@
 
 A single page demo site for an MEP contracting company in Lagos, built to be shown to engineering firms that have no website. It is the sales asset, not a client build.
 
-**Live:** https://adept-engineering.adept-care-preview.workers.dev/
+**Live:** https://adept-masterpiece.pages.dev/
 
 ## What is in here
 
