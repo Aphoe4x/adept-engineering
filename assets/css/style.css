@@ -2004,12 +2004,14 @@ ul { margin: 0; padding: 0; }
     [data-reveal] { opacity: 1; transform: none; }
 }
 
+
 /* =====================================================================
-   Engineering demo additions (adept-engineering). Uses the base tokens.
+   Adept Masterpiece additions. Base layout and components come from
+   Adept Care v2; only the photo evidence and RFQ pieces are new.
    ===================================================================== */
 
-html { scroll-padding-top: 88px; }
-section[id], [id="rfq"] { scroll-margin-top: 88px; }
+html { scroll-padding-top: 84px; }
+section[id] { scroll-margin-top: 84px; }
 
 /* Sample notice */
 .sample-bar {
@@ -2029,142 +2031,111 @@ section[id], [id="rfq"] { scroll-margin-top: 88px; }
 .sample-bar a:hover { text-decoration: underline; }
 
 .section-note {
-    margin-top: 18px;
+    margin: 18px auto 0;
+    max-width: 68ch;
+    text-align: center;
     font-size: 13px;
     color: var(--muted);
-    max-width: 68ch;
 }
 
-/* Projects */
-.project-grid {
+/* Hero photo strip */
+.shots {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 16px;
-    margin-top: 28px;
+    gap: 12px;
 }
-.project-card {
+.shot {
+    margin: 0;
     border: 1px solid var(--line);
     border-radius: var(--radius);
     background: var(--bg);
-    padding: 22px;
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+}
+.shot img {
+    display: block;
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+}
+.shot figcaption {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 2px;
+    padding: 12px 14px 14px;
 }
-.project-card h3 { font-size: 19px; letter-spacing: -.02em; }
-.project-card p { font-size: 14px; color: var(--body); }
-.project-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-}
-.project-chip {
-    display: inline-flex;
-    align-items: center;
-    padding: 3px 9px;
-    border-radius: 999px;
-    background: var(--accent-soft);
-    color: var(--accent-dark);
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: .01em;
-}
-.project-year {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    color: var(--muted);
-    text-transform: uppercase;
-    letter-spacing: .08em;
-}
-.project-meta {
-    margin: 4px 0 0;
-    padding: 14px 0 0;
-    border-top: 1px solid var(--line);
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-}
-.project-meta dt {
+.shot-tag {
     font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: .1em;
     text-transform: uppercase;
-    letter-spacing: .09em;
+    color: var(--accent);
+}
+.shot b {
+    font-size: 13.5px;
+    font-weight: 600;
+    letter-spacing: -.01em;
+    color: var(--ink);
+}
+.shot-note { font-size: 11px; color: var(--muted); }
+
+.hero-visual > .proof-note {
+    position: static;
+    margin: 12px 0 0;
+    text-align: center;
+    font-family: var(--font-sans);
+    font-size: 12px;
+    letter-spacing: 0;
+    text-transform: none;
     color: var(--muted);
 }
-.project-meta dd { margin: 3px 0 0; font-size: 13px; color: var(--ink-soft); }
 
-/* Capability */
-.capability {
+/* Four discipline cards */
+.home-cards.cards-4 { grid-template-columns: repeat(4, 1fr); }
+.home-cards.cards-4 .home-card h3 { font-size: 1rem; }
+
+/* Site work gallery */
+.work-grid {
     display: grid;
-    grid-template-columns: 1.15fr .85fr;
-    gap: 48px;
-    align-items: center;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-top: 30px;
 }
-.capability-lead { margin-top: 12px; font-size: 15.5px; color: var(--body); }
-.capability h2 { font-size: clamp(26px, 3.4vw, 38px); margin-top: 10px; }
-.capability-list {
-    list-style: none;
-    margin: 20px 0 26px;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px 18px;
-}
-.capability-list li {
-    position: relative;
-    padding-left: 20px;
-    font-size: 13.5px;
-    color: var(--muted-2);
-}
-.capability-list li::before {
-    content: "✓";
-    position: absolute;
-    left: 0;
-    color: var(--accent);
-    font-size: 12px;
-}
-.capability-card {
-    border: 1px solid var(--line-strong);
+.work {
+    margin: 0;
+    border: 1px solid var(--line);
     border-radius: var(--radius);
     background: var(--bg);
-    box-shadow: var(--shadow-md);
-    padding: 22px;
-    transform: rotate(-1.4deg);
+    overflow: hidden;
 }
-.capability-card-head {
+.work img {
+    display: block;
+    width: 100%;
+    height: 205px;
+    object-fit: cover;
+}
+.work figcaption {
     display: flex;
     align-items: baseline;
     justify-content: space-between;
     gap: 10px;
-    padding-bottom: 14px;
-    border-bottom: 1px solid var(--line);
-}
-.capability-lines { padding: 18px 0; display: grid; gap: 9px; }
-.capability-lines span {
-    height: 8px;
-    border-radius: 3px;
-    background: linear-gradient(90deg, #efefef, #f7f7f7);
-}
-.capability-lines span:nth-child(2) { width: 86%; }
-.capability-lines span:nth-child(3) { width: 94%; }
-.capability-lines span:nth-child(5) { width: 78%; }
-.capability-lines span:nth-child(6) { width: 64%; }
-.capability-foot {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding-top: 14px;
-    border-top: 1px solid var(--line);
-    font-size: 11.5px;
+    padding: 11px 14px;
+    font-size: 12px;
     color: var(--muted);
-    font-family: var(--font-mono);
+}
+.work figcaption b {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: -.01em;
+    color: var(--ink);
 }
 
-/* Compliance */
+/* Compliance grid */
 .cert-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 12px;
-    margin-top: 26px;
+    margin-top: 30px;
 }
 .cert-item {
     border: 1px solid var(--line);
@@ -2178,12 +2149,12 @@ section[id], [id="rfq"] { scroll-margin-top: 88px; }
 .cert-item b { font-size: 13px; letter-spacing: .04em; color: var(--ink); }
 .cert-item span { font-size: 12.5px; color: var(--muted); line-height: 1.45; }
 
-/* RFQ builder */
+/* Request for quote */
 .rfq {
     display: grid;
     grid-template-columns: 1.45fr .85fr;
     gap: 20px;
-    margin-top: 26px;
+    margin-top: 30px;
     align-items: start;
 }
 .rfq-main {
@@ -2215,7 +2186,6 @@ section[id], [id="rfq"] { scroll-margin-top: 88px; }
 .rfq-chip span {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
     padding: 8px 13px;
     border: 1px solid var(--line-strong);
     border-radius: 999px;
@@ -2275,7 +2245,13 @@ section[id], [id="rfq"] { scroll-margin-top: 88px; }
     flex-direction: column;
     gap: 14px;
 }
-.rfq-tray .sheet-label { color: #a3a3a3; }
+.rfq-label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: #a3a3a3;
+}
 .rfq-tray-head {
     display: flex;
     align-items: center;
@@ -2316,20 +2292,50 @@ section[id], [id="rfq"] { scroll-margin-top: 88px; }
 }
 .rfq-note { font-size: 11.5px; color: #8f8f8f; line-height: 1.5; margin: 0; }
 
+@media (max-width: 1100px) {
+    .home-cards.cards-4 { grid-template-columns: repeat(2, 1fr); }
+}
+
 @media (max-width: 980px) {
-    .project-grid { grid-template-columns: 1fr 1fr; }
-    .capability { grid-template-columns: 1fr; gap: 32px; }
-    .capability-card { transform: none; max-width: 460px; }
+    .work-grid { grid-template-columns: 1fr 1fr; }
     .cert-grid { grid-template-columns: 1fr 1fr; }
     .rfq { grid-template-columns: 1fr; }
     .rfq-tray { position: static; }
 }
 
+@media (max-width: 760px) {
+    .shots {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        gap: 10px;
+        padding-bottom: 6px;
+        -webkit-overflow-scrolling: touch;
+    }
+    .shots .shot { flex: 0 0 80%; scroll-snap-align: start; }
+    .shots .shot img { height: 190px; }
+}
+
 @media (max-width: 640px) {
     .sample-bar-inner { flex-direction: column; align-items: flex-start; gap: 2px; padding: 7px 0; }
-    .project-grid { grid-template-columns: 1fr; }
+    .home-cards.cards-4 { grid-template-columns: 1fr; }
+    .work-grid { grid-template-columns: 1fr; }
+    .work img { height: 220px; }
     .cert-grid { grid-template-columns: 1fr; }
-    .capability-list { grid-template-columns: 1fr; }
     .rfq-row { grid-template-columns: 1fr; }
     .rfq-main { padding: 18px; }
+}
+/* Four-stage process strip */
+.home-steps.steps-4 { grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.home-steps.steps-4 .home-step { padding: 22px; }
+.home-steps.steps-4 .home-step h3 { font-size: .98rem; }
+.home-steps.steps-4 .home-step p { font-size: .87rem; }
+
+@media (max-width: 1000px) {
+    .home-steps.steps-4 { grid-template-columns: 1fr 1fr; gap: 16px; }
+    .home-steps.steps-4 .home-step { padding: 26px; }
+}
+
+@media (max-width: 640px) {
+    .home-steps.steps-4 { grid-template-columns: 1fr; }
 }
